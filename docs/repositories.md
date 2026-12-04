@@ -16,7 +16,8 @@ rabbits-robotics organization の全リポジトリに共通するルールで�
 | ファームウェア | `基板名_fw`。市販ボード向けは `製品名_役割_fw` | `gamma_turret_fw` / `m5_basic_controller_fw` | MIT | [firmware-repo.md](./firmware-repo.md) |
 | 基板 | `基板名_pcb`。1 基板 1 リポジトリ | `gamma_turret_pcb` / `fuse_box_pcb` | CERN-OHL-P-2.0 | [pcb-repo.md](./pcb-repo.md) |
 | 共通ライブラリ | - | `rabcl` | MIT | [common-lib.md](./common-lib.md) |
-| ROS 2 | `rabbits_役割`。既存ライブラリの ROS 2 ラッパーは `ライブラリ名_ros2` | `rabbits_ws` / `rabbits_msgs` / `rabcl_ros2` | MIT | [ros2-workspace.md](./ros2-workspace.md) |
+| ROS 2 ワークスペース | `rabbits_ws` | `rabbits_ws` | MIT | [ros2-workspace.md](./ros2-workspace.md) |
+| ROS 2 パッケージ | `rabbits_役割`。既存ライブラリの ROS 2 ラッパーは `ライブラリ名_ros2` | `rabbits_msgs` / `rabcl_ros2` | MIT | [ros2-package.md](./ros2-package.md) |
 | organization ルール | `.github` | このリポジトリ | CC BY 4.0 | |
 
 ### ライセンス
@@ -37,6 +38,6 @@ README の章立ては種類ごとに決めています。種類別のドキュ�
 2. 機体管理リポジトリ `機体名` を作り、README を書きます（[robot-repo.md](./robot-repo.md)）
 3. 新しく設計した基板は `基板名_pcb` リポジトリを作ります。既存の基板を使い回す場合は作らず、使うタグを機体管理リポジトリからリンクします（[pcb-repo.md](./pcb-repo.md)）
 4. ファームウェアリポジトリ `基板名_fw` を基板ごとに作ります（[firmware-repo.md](./firmware-repo.md)）
-5. `rabbits_bringup` に `機体名.launch.py` と `機体名.repos` を追加します。URDF は `rabbits_description`、各ノードのパラメータは各パッケージの `config/` に置きます（[ros2-workspace.md](./ros2-workspace.md)）
+5. `rabbits_bringup` に `機体名.launch.py` と `機体名.repos` を追加します。URDF は `rabbits_description`、各ノードのパラメータは各パッケージの `config/` に置きます（[ros2-package.md](./ros2-package.md)、[ros2-workspace.md](./ros2-workspace.md)）
 6. 各リポジトリに種類に応じた LICENSE ファイルを置きます
 7. 機体管理リポジトリの README に関連リポジトリをリンクし、[organization トップの機体一覧](../profile/README.md)に機体を追加します

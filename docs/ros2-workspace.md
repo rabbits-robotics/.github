@@ -1,8 +1,8 @@
 # ROS 2 ワークスペース
 
-ROS 2 パッケージは `rabbits_役割` の名前でリポジトリを分け（例: `rabbits_bridge`、`rabbits_msgs`）、`rabbits_ws` で 1 つのワークスペースに集めます。
-`rabbits_ws` はパッケージの一覧（`.repos`）と環境構築の手順を持つだけで、コードは置きません。
-各パッケージの役割と責務は `rabbits_ws` の README に一覧でまとめ、詳細は各パッケージの README に書きます。
+`rabbits_ws` は、ROS 2 パッケージを 1 つのワークスペースに集めるリポジトリです。
+パッケージの一覧（`.repos`）と環境構築の手順を持つだけで、コードは置きません。
+各パッケージの役割は `rabbits_ws` の README に一覧でまとめ、詳細は各パッケージの README に書きます（[ros2-package.md](./ros2-package.md)）。
 
 ## `.repos`
 
@@ -16,17 +16,35 @@ ROS 2 パッケージは `rabbits_役割` の名前でリポジトリを分け�
 - 共通ライブラリは、その機体のファームウェアが submodule で参照しているものと同じコミットを指すようにします
 - `beta.repos` だけは `rabbits_ws` にあります。`rabbits_bringup` ができる前の構成（パッケージ名が `attracts_*`）を保全したものです
 
-## 機体固有の設定
+## README テンプレート
 
-機体管理リポジトリには置かず、ROS 2 パッケージの側に機体名を付けて置きます。
+````markdown
+# rabbits_ws
+[![CI](https://github.com/rabbits-robotics/rabbits_ws/actions/workflows/ci.yml/badge.svg)](https://github.com/rabbits-robotics/rabbits_ws/actions/workflows/ci.yml)
 
-| 内容 | 置き場 |
+1〜2 行の説明。
+
+## パッケージ
+
+| パッケージ | 役割 |
 |---|---|
-| URDF、メッシュ | `rabbits_description`（`urdf/機体名/`、`meshes/機体名/`） |
-| 各ノードのパラメータ | そのノードを持つパッケージの `config/`（例: `rabbits_bridge` の `config/gamma.yaml`） |
-| パッケージを組み合わせて機体を動かす launch | `rabbits_bringup`（`機体名.launch.py`） |
 
-各パッケージは自分の役割に閉じ、組み合わせは `rabbits_bringup` が持ちます。
+## 使い方
+
+clone → `vcs import` → `colcon build`。`.repos` の種類。
+
+## 開発環境
+
+Dev Container の準備と使い方。
+
+## 運用上の注意
+
+動かすときに知らないと困ること。
+
+## ライセンス
+
+MIT。[LICENSE](./LICENSE) を参照。
+````
 
 ## ライセンス
 
