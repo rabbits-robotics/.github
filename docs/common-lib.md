@@ -63,6 +63,12 @@ colcon build --packages-select ライブラリ名
 colcon test --packages-select ライブラリ名
 ```
 
+## 設計方針
+
+現在の方針と、その理由。
+
+- 機体固有の値は持たない。機体をまたいで使うため
+
 ## ライセンス
 
 MIT。[LICENSE](./LICENSE) を参照。
