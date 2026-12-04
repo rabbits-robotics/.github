@@ -37,6 +37,6 @@ README の章立ては種類ごとに決めています。種類別のドキュ�
 2. 機体管理リポジトリ `機体名` を作り、README を書きます（[robot-repo.md](./robot-repo.md)）
 3. 新しく設計した基板は `基板名_pcb` リポジトリを作ります。既存の基板を使い回す場合は作らず、使うタグを機体管理リポジトリからリンクします（[pcb-repo.md](./pcb-repo.md)）
 4. ファームウェアリポジトリ `基板名_fw` を基板ごとに作ります（[firmware-repo.md](./firmware-repo.md)）
-5. `rabbits_ws` に `機体名.repos` を追加し、機体固有の launch / パラメータ / URDF は `rabbits_description` に置きます（[ros2-workspace.md](./ros2-workspace.md)）
+5. `rabbits_bringup` に `機体名.launch.py` と `機体名.repos` を追加します。URDF は `rabbits_description`、各ノードのパラメータは各パッケージの `config/` に置きます（[ros2-workspace.md](./ros2-workspace.md)）
 6. 各リポジトリに種類に応じた LICENSE ファイルを置きます
 7. 機体管理リポジトリの README に関連リポジトリをリンクし、[organization トップの機体一覧](../profile/README.md)に機体を追加します

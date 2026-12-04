@@ -77,6 +77,10 @@ gbr_*
 | マイコン | | |
 | CAN トランシーバ | | |
 | レギュレータ | | |
+
+## ライセンス
+
+© Rabbits Robotics、[CERN-OHL-P-2.0](./LICENSE)。
 ````
 
 ## ライセンス

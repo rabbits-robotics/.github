@@ -73,6 +73,10 @@ git submodule update --init
 ## ビルド・書き込み
 
 ビルドと書き込みの手順。
+
+## ライセンス
+
+MIT。[LICENSE](./LICENSE) を参照。
 ````
 
 ## ライセンス

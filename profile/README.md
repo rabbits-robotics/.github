@@ -19,7 +19,7 @@
 |---|---|
 | [alpha](https://github.com/rabbits-robotics/alpha) | 四輪オムニ、無限回転できるヨー軸とピッチ軸を搭載。コストを抑えた廉価版のテスト機体 |
 | [beta](https://github.com/rabbits-robotics/beta) | alpha と同じ構成でスペックを向上させたフラグシップ機体 |
-| [gamma](https://github.com/rabbits-robotics/gamma) | beta をベースに、車高調整できる脚機構と首のロール軸を追加した最新機体。開発中 |
+| [gamma](https://github.com/rabbits-robotics/gamma) | beta をベースに、車高調整できる脚機構を追加した最新機体。開発中 |
 
 ## リポジトリ運用ルール
 

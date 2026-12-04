@@ -11,6 +11,7 @@
 | BOM | `bom.md` |
 | システム構成図、配線図 | `diagrams/`（元ファイルと PNG。無ければ README に ASCII 図） |
 | 写真 | `images/`（代表 1 枚を README 冒頭に） |
+| 上位コントローラに入れる設定（自動起動のサービス、スクリプト） | 上位コントローラ名のフォルダ（例: `pi/`） |
 | 設計判断の記録 | `docs/` |
 | メカ CAD 一式 | GitHub Releases（後述） |
 
@@ -33,13 +34,14 @@
 | 制御基板 | [xxx_pcb](https://github.com/rabbits-robotics/xxx_pcb) | v1.0（YYYY-MM-DD 発注） |
 | 制御基板ファームウェア | [xxx_fw](https://github.com/rabbits-robotics/xxx_fw) | |
 | 共通ライブラリ | [rabcl](https://github.com/rabbits-robotics/rabcl) | コミット固定 |
-| ROS 2 ワークスペース | [rabbits_ws](https://github.com/rabbits-robotics/rabbits_ws) | `機体名.repos` |
-| 機体固有設定（launch / パラメータ / URDF） | [rabbits_description](https://github.com/rabbits-robotics/rabbits_description) | |
+| ROS 2 ワークスペース | [rabbits_ws](https://github.com/rabbits-robotics/rabbits_ws) | Dev Container と取り込み一覧（`default_package_list.repos`） |
+| 横断 launch とパッケージ一覧 | [rabbits_bringup](https://github.com/rabbits-robotics/rabbits_bringup) | `機体名.launch.py`、`機体名.repos`（コミット固定） |
+| 機体固有設定（URDF） | [rabbits_description](https://github.com/rabbits-robotics/rabbits_description) | `urdf/機体名/` |
 | メカ CAD | 本リポジトリの Releases | CERN-OHL-P-2.0 |
 
 ## 環境構築（上位コントローラ側）
 
-rabbits_ws を clone して `vcs import src < 機体名.repos` → `colcon build`。
+rabbits_ws を clone して `vcs import src < default_package_list.repos` → `colcon build`。コミット固定版は rabbits_bringup の `機体名.repos`。
 
 ## システム構成
 

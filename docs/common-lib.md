@@ -1,6 +1,6 @@
 # 共通ライブラリ
 
-ファームウェアと ROS 2 の両方から使うライブラリのリポジトリです（例: `rabcl`）。
+機体をまたいで使うライブラリのリポジトリです。`rabcl` はファームウェアと ROS 2 の両方から、`rabcl_esp32` は ESP32 のファームウェアから使います。
 機体をまたいで使うものだけを入れます。機体固有の設定値（CAN ID、ゲインなど）は機体側に置きます。
 
 ## 置くもの
@@ -24,9 +24,9 @@ README の 2 行目（タイトルの直下）に CI のステータスバッジ
 | 参照元 | 参照方法 |
 |---|---|
 | ファームウェア | git submodule |
-| ROS 2 | `rabbits_ws` の `機体名.repos` |
+| ROS 2 | `rabbits_ws` の `default_package_list.repos`（`main` を追う）と、`rabbits_bringup` の `機体名.repos` |
 
-どちらもコミットを固定して参照します。タグを打つかどうかは参照側の都合で決めます。
+submodule と `機体名.repos` はコミットを固定して参照します。タグを打つかどうかは参照側の都合で決めます。
 
 ## README テンプレート
 
@@ -54,7 +54,7 @@ git submodule add https://github.com/rabbits-robotics/ライブラリ名.git lib
 
 ### ROS 2 から
 
-`機体名.repos` に追加する。
+`rabbits_ws` の `default_package_list.repos` と、`rabbits_bringup` の `機体名.repos` に追加する。
 
 ## ビルド・テスト
 
@@ -62,6 +62,10 @@ git submodule add https://github.com/rabbits-robotics/ライブラリ名.git lib
 colcon build --packages-select ライブラリ名
 colcon test --packages-select ライブラリ名
 ```
+
+## ライセンス
+
+MIT。[LICENSE](./LICENSE) を参照。
 ````
 
 ## ライセンス
